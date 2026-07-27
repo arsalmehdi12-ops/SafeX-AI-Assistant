@@ -243,7 +243,7 @@ During this project I learned how to:
 
 # 👨‍💻 Author
 
-**Muhammad Idrees**
+**SYED ARSAL MEHDI**
 
 BS Artificial Intelligence Student
 
