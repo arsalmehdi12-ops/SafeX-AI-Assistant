@@ -283,7 +283,7 @@ def load_resources():
     )
 
     llm = ChatGoogleGenerativeAI(
-        model="gemini-2.5-flash",
+        model="gemini-flash-latest",
         temperature=0.3
     )
 
@@ -333,7 +333,7 @@ if st.sidebar.button("🗑 Clear Chat"):
 
 st.sidebar.markdown(
     '<div style="text-align:center; font-size:0.68rem; color:#a79fd6; margin-top:6px;">'
-    'Built by Muhammad Idrees</div>',
+    'Built by Sajal Naqvi</div>',
     unsafe_allow_html=True
 )
 
@@ -389,10 +389,12 @@ Answer ONLY using the context below.
 
 Rules:
 
-- Only answer questions related to SafeX.
-- Do not use outside knowledge.
-- If the answer is missing, reply:
-"I couldn't find that information on the SafeX website."
+- Rules:
+
+- If the user greets you or makes small talk (hi, hello, thanks), reply in a friendly, natural way.
+- If the question is about SafeX, answer using ONLY the context below. Do not make up SafeX details.
+- If a SafeX-related answer is missing from the context, say: "I couldn't find that information on the SafeX website."
+- If the question is NOT about SafeX (general knowledge, coding, etc.), first say briefly: " Here's a general answer:" and then answer it helpfully using your own knowledge."
 
 Context:
 
@@ -410,6 +412,12 @@ Question:
             response = llm.invoke(final_prompt)
 
             answer = response.content
+
+            if isinstance(answer, list):
+                answer = "".join(
+                    block.get("text", "") if isinstance(block, dict) else str(block)
+                    for block in answer
+                )
 
             st.markdown(answer)
 
